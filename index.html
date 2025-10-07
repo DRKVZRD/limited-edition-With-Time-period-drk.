@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday Babbieee Jii 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffd6eb, #ffb6d9, #ffe4f2);
+      color: #4a2c2c;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 30px 15px;
+      position: relative;
+    }
+    h1 {
+      margin: 10px 0 0;
+      font-size: 2.8em;
+      color: #d63384;
+      animation: fadeIn 2s ease-in-out;
+    }
+    h2 {
+      font-size: 1.3em;
+      color: #a12c5c;
+      margin-top: 8px;
+    }
+    /* Balloon animation */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: #ff99c8;
+      border-radius: 50%;
+      animation: float 10s infinite;
+    }
+    .balloon:before {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: #555;
+      transform: translateX(-50%);
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-110vh) rotate(360deg); }
+    }
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 22px;
+      background: #ff99c8;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .btn:hover { transform: scale(1.1); background: #ff5ca8; }
+
+    /* Popup box */
+    .popup {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      z-index: 1000;
+      max-width: 350px;
+      text-align: center;
+      color: #d63384;
+      font-size: 18px;
+      transition: 0.3s ease-in-out;
+    }
+    .popup.show { transform: translate(-50%, -50%) scale(1); }
+    .popup h2 { margin: 0 0 12px; }
+    .popup p { margin: 6px 0; line-height: 1.5; }
+    .close, .choice {
+      margin-top: 14px;
+      padding: 9px 16px;
+      border: none;
+      background: #ff99c8;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .choice { margin: 8px; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      padding: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity:1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+    }
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      z-index: 999;
+    }
+    .hearts {
+      position: fixed;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      animation: rise 4s linear forwards;
+    }
+    @keyframes rise {
+      0% { transform: translate(-50%, 0) scale(1); opacity:1; }
+      100% { transform: translate(-50%, -100vh) scale(2); opacity:0; }
+    }
+    footer {
+      margin: 30px 0;
+      font-size: 14px;
+      color: #7a3f63;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:20%; animation-delay:0s; background:#ffb6d9;"></div>
+  <div class="balloon" style="left:50%; animation-delay:2s; background:#ff99c8;"></div>
+  <div class="balloon" style="left:80%; animation-delay:4s; background:#ffcce0;"></div>
+
+  <header>
+    <h1>🎉 Happy Birthday, Babiee 💖</h1>
+    <h2>❤️ Made with Love ❤️</h2>
+  </header>
+
+  <!-- Buttons -->
+  <div>
+    <button class="btn" onclick="showPopup('🎂 Happy Birthday Khushu Jii! May your day be as sweet as this cake!')">🎂 Cake 🎂</button>
+    <button class="btn" onclick="dropEmoji('🌸')">🌸</button>
+    <button class="btn" onclick="showPopup('🎁 I love you babby ,tum he meri fav girl ho. 🎁')">🎁 Gift 🎁</button>
+    <button class="btn" onclick="dropEmoji('❤️')">❤️</button>
+    <button class="btn" onclick="propose()">🌹 suniyee 🌹</button>
+  </div>
+
+  <!-- Gallery -->
+  <section>
+    <h2>✨ Our Memories ✨</h2>
+    <div class="gallery">
+      <img src="imgg1.jpg" alt="memory">
+      <img src="imgg2.jpg" alt="memory">
+      <img src="imgg3.jpg" alt="memory">
+      <img src="imgg4.jpg" alt="memory">
+    </div>
+  </section>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="https://freepd.com/assets/S/SoftLove.mp3" preload="auto"></audio>
+
+  <!-- Popup -->
+  <div id="popup" class="popup">
+    <h2>💖 Special Moment 💖</h2>
+    <p id="popupText"></p>
+    <div id="popupChoices" style="display:none;">
+      <button class="choice" onclick="sayYes()">Yes ❤️</button>
+      <button class="choice" onclick="sayNo()">No 🙈</button>
+    </div>
+    <button class="close" id="closeBtn" onclick="closePopup()">Close</button>
+  </div>
+
+  <footer>
+  <I>  With 💖 "from your babby" to Khushu Jii | Forever Together 🌹 </I><br><BR> <U><B>🌹 YOU ARE ONLY MINE 🌹
+</B></U>
+  </footer>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const popupText = document.getElementById('popupText');
+    const popupChoices = document.getElementById('popupChoices');
+    const closeBtn = document.getElementById('closeBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    function showPopup(msg, withChoices=false){
+      popupText.innerHTML = msg;
+      popup.classList.add('show');
+      popupChoices.style.display = withChoices ? "block" : "none";
+      closeBtn.style.display = withChoices ? "none" : "inline-block";
+    }
+    function closePopup(){
+      popup.classList.remove('show');
+    }
+
+    function dropEmoji(emoji){
+      for(let i=0;i<10;i++){
+        const el = document.createElement('div');
+        el.textContent = emoji;
+        el.classList.add('falling');
+        el.style.left = Math.random()*100 + "vw";
+        el.style.animationDuration = (2+Math.random()*3)+"s";
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),4000);
+      }
+    }
+
+    function propose(){
+      bgMusic.currentTime = 0;
+      bgMusic.play();
+      const msg = `
+        💖 Babiee 💖,<br>
+        Jabse aap meri life me aaye ho n,<br>
+        Meri life itni BETTER ho gai h n kyy btau.<br>
+        Aaj ke din main sbse jada khush hunga,<br><br>
+        kyuki meri babby ka Birth day h 💖<br>
+        Baby, I love you...💖<br>
+        <b>🌹 Will you be mine forever? 💍</b>
+      `;
+      showPopup(msg, true);
+    }
+
+    function sayYes(){
+      closePopup();
+      showPopup("Yaay! 🥰 ha bol diya 💖 <b>YES</b> ❤️<br><br>Ab hrr birthday, hrr pal sirf tumhare saath! 💖");
+      for(let i=0;i<20;i++){
+        const h = document.createElement('div');
+        h.textContent = "❤️";
+        h.classList.add('hearts');
+        h.style.left = Math.random()*100 + "vw";
+        h.style.fontSize = (20+Math.random()*20)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4000);
+      }
+    }
+
+    function sayNo(){
+      closePopup();
+      showPopup("Ohh 🙈... Chahe tum No kaho,<br><br>Khushu Jii, tum hamesha meri zindagi ki sabse khaas rahogi 💖");
+    }
+  </script>
+</body>
+</html>
